@@ -2,8 +2,6 @@ import { Outlet, NavLink } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthContext'
 import {
   LayoutDashboard,
-  Database,
-  Activity,
   LogOut,
   Shield,
 } from 'lucide-react'
