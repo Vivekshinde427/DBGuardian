@@ -290,29 +290,31 @@ Explain technical work in plain, beginner-friendly language without hiding impor
 
 > **Agent instruction:** Update this ledger in place. Keep the master instructions above unchanged. Replace the placeholder status below with concise, factual progress. Never mark work complete without verification evidence.
 
-- **Project status:** Phase 2 complete — data model, Alembic initial migration, instances CRUD, health check service, monitoring summary/history API, and dashboard verified (19/19 backend tests passing, frontend builds cleanly). Ready for Phase 3 (SQL Workbench).
-- **Current phase:** Phase 3 — SQL Workbench.
-- **Last verified milestone:** Phase 2 data model & monitoring — `python -m pytest tests/ -v` → 19 passed, 0 failed; frontend `npm run build` → 0 errors.
+- **Project status:** Phase 3 complete — SQL Workbench implemented with strict read-only execution, defense-in-depth safety validation, query history tracking, full frontend UI, and 30/30 tests passing. Ready for Phase 4 (SQL Performance Analyzer).
+- **Current phase:** Phase 4 — SQL Performance Analyzer.
+- **Last verified milestone:** Phase 3 SQL Workbench — `python -m pytest tests/ -v` → 30 passed, 0 failed; frontend `npm run build` → 0 errors.
 - **Verified checks:**
-  - `git push -u origin main` → **Pushed to https://github.com/Vivekshinde427/DBGuardian.git (branch main tracking origin/main)**
-  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **19 passed** (28-Nov-2026)
-  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **DDL generated successfully** (offline validation)
+  - `git push -u origin main` → **Pushed to https://github.com/Vivekshinde427/DBGuardian.git**
+  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **30 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11)
+  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001 and 002 migrations verified**
   - `cd frontend; npm run build` → **0 errors, build succeeded**
 - **Implemented modules:**
   - Phase 0: Git repo, `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/init-db.sql`, `README.md`
-  - Phase 1 Foundation: FastAPI app (`app/main.py`), settings (`app/core/config.py`), security with bcrypt+JWT (`app/core/security.py`), SQLAlchemy session (`app/db/session.py`), declarative base (`app/db/base.py`), models (User, DatabaseInstance, HealthCheck), Pydantic schemas, API routers, frontend router/layout/auth/dashboard.
-  - Phase 2 Data Model & Monitoring: Alembic version `001_initial_schema.py` (`users`, `database_instances`, `health_checks`), health check service (`run_health_check` with real connectivity/latency measurement and stats collection, `get_health_summary` with 24h uptime calculation), database instance CRUD API with role permissions, health check manual trigger and history API, `test_phase2.py` (11 unit/integration tests).
+  - Phase 1 Foundation: FastAPI app (`app/main.py`), settings, security (bcrypt+JWT), SQLAlchemy session, declarative base, models, schemas, API routers, frontend layout/auth/dashboard.
+  - Phase 2 Data Model & Monitoring: Alembic `001_initial_schema.py`, health check service, database instance CRUD API, health check manual trigger & history API, 11 tests in `test_phase2.py`.
+  - Phase 3 SQL Workbench: QueryHistory model, Alembic `002_query_history.py`, `workbench_service.py` with multi-layer read-only validation (rejects multi-statements, DDL, DML, admin commands, enforces statement timeout, row limits, app DB constraint), `/api/v1/workbench` endpoints (execute, history, schema), frontend `WorkbenchPage.tsx` with query editor, templates, tabular viewer, execution stats, and history tab, 11 tests in `test_phase3.py`.
 - **Open issues / blockers:**
-  - **Live PostgreSQL / Docker**: Docker is not installed on the host. Alembic migration has been verified via offline SQL generation (`alembic upgrade head --sql`). Tests run against SQLite in-memory and mocked/controlled network connection. When a local PostgreSQL instance is launched, migrations can be applied live.
-  - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe` (with sandbox bypass if needed for external python path access).
+  - **Live PostgreSQL / Docker**: Docker is not installed on the host. Migrations are validated offline via static DDL generation. All tests run reliably with in-memory SQLite and mock connectors.
+  - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe`.
 - **Important decisions:**
-  - Use Anaconda Python (`C:\Users\vivek\anaconda3\python.exe`) for backend commands.
-  - Using `bcrypt` directly (not `passlib`) due to passlib+bcrypt 5.0 incompatibility.
-  - Two logical databases: `dbguardian_app` (application) and `dbguardian_lab` (read-only SQL sandbox).
+  - SQL Workbench is strictly restricted to read-only SELECT against non-app databases.
+  - Statement timeout (5000ms) and row limit (max 1000) enforced.
 - **Exact next action:**
-  Begin Phase 3 (SQL Workbench):
-  1. Create SQL Workbench backend service with strict read-only execution against `dbguardian_lab` (only single SELECT statement, statement timeout, row limit, rejection of multi-statements/DDL/DML).
-  2. Implement SQL execution endpoint and query history tracking.
-  3. Implement frontend SQL Workbench UI (query editor, execution button, tabular result view, duration, error display).
-  4. Write Phase 3 tests verifying rejected statements (DROP, DELETE, UPDATE, multi-statement) and safe SELECT execution.
-- **Last checkpoint:** 2026-11-28 20:34 IST — Phase 0, 1, and 2 complete, 19/19 tests pass, frontend build passes.
+  Begin Phase 4 (SQL Performance Analyzer):
+  1. Add lab sample dataset generator script / seed definition in `backend/app/services/performance_service.py` (e.g. large orders/customers sample dataset).
+  2. Implement EXPLAIN and EXPLAIN ANALYZE executor with strict SELECT-only safeguards.
+  3. Implement index experiment comparison helper: captures real query plan & execution time before and after index creation.
+  4. Implement Performance Analyzer API endpoint (`/api/v1/performance/explain`, `/api/v1/performance/compare`).
+  5. Implement frontend Performance Analyzer page (`PerformancePage.tsx`) with visual execution plan tree/cards and comparison metrics.
+  6. Write Phase 4 tests.
+- **Last checkpoint:** 2026-11-28 21:00 IST — Phase 0, 1, 2, 3 complete, 30/30 tests pass, frontend build passes.

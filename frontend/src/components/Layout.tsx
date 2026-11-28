@@ -2,12 +2,14 @@ import { Outlet, NavLink } from 'react-router-dom'
 import { useAuth } from '../features/auth/AuthContext'
 import {
   LayoutDashboard,
+  Terminal,
   LogOut,
   Shield,
 } from 'lucide-react'
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/workbench', icon: Terminal, label: 'SQL Workbench' },
 ]
 
 export default function Layout() {
