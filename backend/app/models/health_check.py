@@ -37,3 +37,4 @@ class HealthCheck(Base):
     instance: Mapped["DatabaseInstance"] = relationship(  # noqa: F821
         "DatabaseInstance", back_populates="health_checks"
     )
+

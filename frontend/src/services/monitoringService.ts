@@ -54,3 +54,4 @@ export async function getHealthHistory(instanceId: number, limit = 50): Promise<
   })
   return r.data
 }
+

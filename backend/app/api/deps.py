@@ -44,3 +44,4 @@ def require_role(*roles: UserRole):
         return current_user
 
     return _require
+

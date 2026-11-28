@@ -28,3 +28,4 @@ class DatabaseInstance(Base):
     health_checks: Mapped[list["HealthCheck"]] = relationship(  # noqa: F821
         "HealthCheck", back_populates="instance", cascade="all, delete-orphan"
     )
+

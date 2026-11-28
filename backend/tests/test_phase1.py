@@ -81,3 +81,4 @@ def test_api_routes_registered():
     assert "/api/v1/auth/login" in routes
     assert "/api/v1/instances/" in routes
     assert "/health" in routes
+

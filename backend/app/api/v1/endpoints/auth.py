@@ -46,3 +46,4 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         raise HTTPException(status_code=400, detail="Inactive user")
     token = create_access_token({"sub": user.username, "role": user.role.value})
     return {"access_token": token, "token_type": "bearer"}
+

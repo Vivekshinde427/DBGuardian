@@ -55,3 +55,4 @@ def health_summary(
 ):
     """Return latest status and 24h uptime for all active instances."""
     return get_health_summary(db)
+

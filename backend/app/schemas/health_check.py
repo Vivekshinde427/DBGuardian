@@ -28,3 +28,4 @@ class HealthCheckSummary(BaseModel):
     latest_checked_at: Optional[datetime]
     latest_response_time_ms: Optional[float]
     uptime_pct_24h: Optional[float]  # percentage of healthy checks in last 24h
+

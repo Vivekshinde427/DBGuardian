@@ -16,6 +16,10 @@ class DatabaseInstanceCreate(BaseModel):
 
 class DatabaseInstanceUpdate(BaseModel):
     name: Optional[str] = None
+    host: Optional[str] = None
+    port: Optional[int] = Field(None, ge=1, le=65535)
+    db_name: Optional[str] = None
+    db_user: Optional[str] = None
     description: Optional[str] = None
     is_active: Optional[bool] = None
 
@@ -32,3 +36,4 @@ class DatabaseInstanceOut(BaseModel):
     created_at: datetime
 
     model_config = {"from_attributes": True}
+

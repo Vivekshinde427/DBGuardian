@@ -130,3 +130,4 @@ frontend/src/
 - SQL Workbench only runs SELECT statements against a disposable lab database
 - Backup/restore targets only the lab database, not the application database
 - Sample data is clearly labeled as demo/test data
+

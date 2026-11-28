@@ -58,3 +58,4 @@ logs/
 
 # Docker volumes (data)
 postgres-data/
+

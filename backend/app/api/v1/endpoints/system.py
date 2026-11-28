@@ -27,3 +27,4 @@ def db_info(
         }
     except Exception as exc:
         return {"error": str(exc)}
+

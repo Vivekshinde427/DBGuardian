@@ -119,3 +119,4 @@ def get_health_summary(db: Session) -> List[HealthCheckSummary]:
             )
         )
     return results
+

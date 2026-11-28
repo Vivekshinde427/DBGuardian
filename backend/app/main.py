@@ -42,3 +42,4 @@ app = create_application()
 def health_check():
     """Basic liveness check — does not test DB connectivity."""
     return {"status": "ok", "service": "DBGuardian API"}
+

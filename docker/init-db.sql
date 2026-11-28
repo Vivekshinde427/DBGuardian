@@ -23,3 +23,4 @@ GRANT ALL PRIVILEGES ON DATABASE dbguardian_lab TO dbguardian_lab_admin;
 GRANT USAGE ON SCHEMA public TO dbguardian_lab_readonly;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO dbguardian_lab_readonly;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON SEQUENCES TO dbguardian_lab_readonly;
+

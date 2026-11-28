@@ -83,3 +83,4 @@ def delete_instance(
         raise HTTPException(status_code=404, detail="Instance not found")
     instance.is_active = False
     db.commit()
+

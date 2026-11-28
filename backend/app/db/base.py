@@ -9,3 +9,4 @@ class Base(DeclarativeBase):
 
 # Import all models so Alembic sees them in metadata
 from app.models import user, database_instance, health_check  # noqa: F401, E402
+

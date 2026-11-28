@@ -10,3 +10,4 @@ api_router.include_router(auth.router, prefix="/auth", tags=["auth"])
 api_router.include_router(instances.router, prefix="/instances", tags=["instances"])
 api_router.include_router(health_checks.router, prefix="/health-checks", tags=["health-checks"])
 api_router.include_router(system.router, prefix="/system", tags=["system"])
+

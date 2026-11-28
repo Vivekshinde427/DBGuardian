@@ -290,27 +290,28 @@ Explain technical work in plain, beginner-friendly language without hiding impor
 
 > **Agent instruction:** Update this ledger in place. Keep the master instructions above unchanged. Replace the placeholder status below with concise, factual progress. Never mark work complete without verification evidence.
 
-- **Project status:** Phase 1 complete — foundation implemented and all 8 backend tests pass. Phase 2 (data model & monitoring) is next.
-- **Current phase:** Phase 2 — Data model and monitoring.
-- **Last verified milestone:** Phase 1 foundation — `python -m pytest tests/test_phase1.py -v` → 8 passed, 0 failed (using Anaconda Python 3.12 at `C:\Users\vivek\anaconda3\python.exe`).
+- **Project status:** Phase 2 complete — data model, Alembic initial migration, instances CRUD, health check service, monitoring summary/history API, and dashboard verified (19/19 backend tests passing, frontend builds cleanly). Ready for Phase 3 (SQL Workbench).
+- **Current phase:** Phase 3 — SQL Workbench.
+- **Last verified milestone:** Phase 2 data model & monitoring — `python -m pytest tests/ -v` → 19 passed, 0 failed; frontend `npm run build` → 0 errors.
 - **Verified checks:**
-  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/test_phase1.py -v` → **8 passed** (28-Nov-2026)
-  - Git commit `9893233` — 62 files, 2300 insertions
+  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **19 passed** (28-Nov-2026)
+  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **DDL generated successfully** (offline validation)
+  - `cd frontend; npm run build` → **0 errors, build succeeded**
 - **Implemented modules:**
   - Phase 0: Git repo, `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/init-db.sql`, `README.md`
-  - Phase 1 Backend: FastAPI app (`app/main.py`), settings (`app/core/config.py`), security with bcrypt+JWT (`app/core/security.py`), SQLAlchemy session (`app/db/session.py`), declarative base (`app/db/base.py`), models (User, DatabaseInstance, HealthCheck), Pydantic schemas, API routers (auth, instances, health_checks, system), health service, Alembic config (`alembic.ini`, `alembic/env.py`)
-  - Phase 1 Frontend: React+Vite+TypeScript, Tailwind CSS, App router, AuthContext (JWT), ProtectedRoute, Layout (sidebar), LoginPage, DashboardPage, typed API services (axios), `package.json`, `vite.config.ts`, `tsconfig.json`, Dockerfile, nginx.conf
+  - Phase 1 Foundation: FastAPI app (`app/main.py`), settings (`app/core/config.py`), security with bcrypt+JWT (`app/core/security.py`), SQLAlchemy session (`app/db/session.py`), declarative base (`app/db/base.py`), models (User, DatabaseInstance, HealthCheck), Pydantic schemas, API routers, frontend router/layout/auth/dashboard.
+  - Phase 2 Data Model & Monitoring: Alembic version `001_initial_schema.py` (`users`, `database_instances`, `health_checks`), health check service (`run_health_check` with real connectivity/latency measurement and stats collection, `get_health_summary` with 24h uptime calculation), database instance CRUD API with role permissions, health check manual trigger and history API, `test_phase2.py` (11 unit/integration tests).
 - **Open issues / blockers:**
-  - **No Docker installed** — Docker Compose cannot run. User must run PostgreSQL directly (or install Docker Desktop). Alembic migration requires a live PostgreSQL.
-  - **Python runtime**: The sandbox `python` (3.13 at `AppData\Local\Programs\Python\Python313`) is different from the installed packages (Anaconda at `C:\Users\vivek\anaconda3`). Always run pytest/backend via `C:\Users\vivek\anaconda3\python.exe`.
-  - `passlib` incompatible with `bcrypt 5.0` → fixed by using `bcrypt` directly in `security.py`.
-  - npm install was running at checkpoint time (frontend deps not yet confirmed installed).
+  - **Live PostgreSQL / Docker**: Docker is not installed on the host. Alembic migration has been verified via offline SQL generation (`alembic upgrade head --sql`). Tests run against SQLite in-memory and mocked/controlled network connection. When a local PostgreSQL instance is launched, migrations can be applied live.
+  - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe` (with sandbox bypass if needed for external python path access).
 - **Important decisions:**
   - Use Anaconda Python (`C:\Users\vivek\anaconda3\python.exe`) for backend commands.
   - Using `bcrypt` directly (not `passlib`) due to passlib+bcrypt 5.0 incompatibility.
   - Two logical databases: `dbguardian_app` (application) and `dbguardian_lab` (read-only SQL sandbox).
 - **Exact next action:**
-  1. Confirm `npm install` succeeded in `frontend/`.
-  2. Begin Phase 2: Create Alembic migration for `users`, `database_instances`, `health_checks` tables. Apply migration (requires PostgreSQL). Implement real health-check API with connection test. Add Phase 2 tests.
-  3. If PostgreSQL not available, write the migration file and test it offline (alembic generate without apply).
-- **Last checkpoint:** 2026-11-28 19:59 IST — Phase 0 and Phase 1 complete, git committed, 8/8 tests pass.
+  Begin Phase 3 (SQL Workbench):
+  1. Create SQL Workbench backend service with strict read-only execution against `dbguardian_lab` (only single SELECT statement, statement timeout, row limit, rejection of multi-statements/DDL/DML).
+  2. Implement SQL execution endpoint and query history tracking.
+  3. Implement frontend SQL Workbench UI (query editor, execution button, tabular result view, duration, error display).
+  4. Write Phase 3 tests verifying rejected statements (DROP, DELETE, UPDATE, multi-statement) and safe SELECT execution.
+- **Last checkpoint:** 2026-11-28 20:34 IST — Phase 0, 1, and 2 complete, 19/19 tests pass, frontend build passes.
