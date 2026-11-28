@@ -5,6 +5,7 @@ import {
   Terminal,
   Gauge,
   AlertTriangle,
+  CalendarClock,
   LogOut,
   Shield,
 } from 'lucide-react'
@@ -14,6 +15,7 @@ const navItems = [
   { to: '/workbench', icon: Terminal, label: 'SQL Workbench' },
   { to: '/performance', icon: Gauge, label: 'Performance Analyzer' },
   { to: '/incidents', icon: AlertTriangle, label: 'Incidents & Logs' },
+  { to: '/jobs', icon: CalendarClock, label: 'Scheduled Jobs' },
 ]
 
 export default function Layout() {

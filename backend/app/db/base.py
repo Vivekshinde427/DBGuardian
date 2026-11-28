@@ -15,5 +15,6 @@ from app.models import (
     query_history,
     incident,
     audit_log,
+    job_run,
 )  # noqa: F401, E402
 

@@ -290,13 +290,13 @@ Explain technical work in plain, beginner-friendly language without hiding impor
 
 > **Agent instruction:** Update this ledger in place. Keep the master instructions above unchanged. Replace the placeholder status below with concise, factual progress. Never mark work complete without verification evidence.
 
-- **Project status:** Phase 5 complete — Incident Management and Log Analysis implemented with automated deduplication, SLA breach calculation, status lifecycles, audit logging, sensitive credential redaction, full frontend UI, and 46/46 tests passing. Ready for Phase 6 (Scheduled Jobs).
-- **Current phase:** Phase 6 — Scheduled jobs.
-- **Last verified milestone:** Phase 5 Incidents and Logs — `python -m pytest tests/ -v` → 46 passed, 0 failed; frontend `npm run build` → 0 errors.
+- **Project status:** Phase 6 complete — Scheduled Jobs implemented with APScheduler background daemon, JobRun persistence, bounded retries with backoff, non-overlapping thread locks, automated health-to-incident triggering, full frontend UI, and 55/55 tests passing. Ready for Phase 7 (Backup and Recovery).
+- **Current phase:** Phase 7 — Backup and recovery.
+- **Last verified milestone:** Phase 6 Scheduled Jobs — `python -m pytest tests/ -v` → 55 passed, 0 failed; frontend `npm run build` → 0 errors.
 - **Verified checks:**
   - `git push -u origin main` → **Pushed to https://github.com/Vivekshinde427/DBGuardian.git**
-  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **46 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11, Phase 4: 8, Phase 5: 8)
-  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001, 002, 003 migrations verified**
+  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **55 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11, Phase 4: 8, Phase 5: 8, Phase 6: 9)
+  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001, 002, 003, 004 migrations verified**
   - `cd frontend; npm run build` → **0 errors, build succeeded**
 - **Implemented modules:**
   - Phase 0: Git repo, `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/init-db.sql`, `README.md`
@@ -304,19 +304,22 @@ Explain technical work in plain, beginner-friendly language without hiding impor
   - Phase 2 Data Model & Monitoring: Alembic `001_initial_schema.py`, health check service, database instance CRUD API, health check manual trigger & history API, 11 tests in `test_phase2.py`.
   - Phase 3 SQL Workbench: QueryHistory model, Alembic `002_query_history.py`, `workbench_service.py` with multi-layer read-only validation, `/api/v1/workbench` endpoints, frontend `WorkbenchPage.tsx`, 11 tests in `test_phase3.py`.
   - Phase 4 SQL Performance Analyzer: `performance_service.py` with safe EXPLAIN & EXPLAIN ANALYZE, index benchmarking, benchmark seeder (`lab_customers`), `/api/v1/performance` endpoints, frontend `PerformancePage.tsx`, 8 tests in `test_phase4.py`.
-  - Phase 5 Incident Management & Logs: `Incident` and `AuditLog` models, Alembic `003_incidents_and_audit.py`, `incident_service.py` with deduplication strategy on open tickets, SLA deadline assignment, status transitions (`open` -> `investigating` -> `resolved`), credential scrubbing (passwords, tokens, DSNs), `/api/v1/incidents` and `/api/v1/logs` endpoints, frontend `IncidentsPage.tsx` with summary cards, ticket lifecycle controls, and sanitized log viewer, 8 tests in `test_phase5.py`.
+  - Phase 5 Incident Management & Logs: `Incident` and `AuditLog` models, Alembic `003_incidents_and_audit.py`, `incident_service.py` with deduplication strategy on open tickets, SLA deadline assignment, status transitions, credential scrubbing, `/api/v1/incidents` and `/api/v1/logs` endpoints, frontend `IncidentsPage.tsx`, 8 tests in `test_phase5.py`.
+  - Phase 6 Scheduled Jobs: `JobRun` model, Alembic `004_job_runs.py`, `scheduler.py` with APScheduler daemon, bounded retries with backoff, thread locks preventing overlap, automated health check job that generates incidents on downtime, lab maintenance job, manual trigger endpoint, frontend `JobsPage.tsx`, 9 tests in `test_phase6.py`.
 - **Open issues / blockers:**
   - **Live PostgreSQL / Docker**: Docker is not installed on the host. Migrations are validated offline via static DDL generation. All tests run reliably with in-memory SQLite and mock connectors.
   - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe`.
 - **Important decisions:**
-  - Automated deduplication groups repeated failure occurrences under existing open incident tickets rather than generating ticket spam.
-  - Automated secret scrubber uses multi-pattern regex to sanitize passwords and tokens in logs.
+  - Scheduled jobs run with bounded retries and thread locks to guarantee non-overlapping executions.
 - **Exact next action:**
-  Begin Phase 6 (Scheduled jobs):
-  1. Implement APScheduler service in `backend/app/jobs/scheduler.py` with registered recurring jobs (periodic health checks, lab maintenance check).
-  2. Implement Job execution history model (`JobRun`, status: scheduled, running, succeeded, failed, skipped) and Alembic migration `004_job_runs.py`.
-  3. Implement bounded retries for idempotent checks to prevent duplicate side effects.
-  4. Implement Jobs API router (`/api/v1/jobs`) to view active jobs, manual trigger, and run history.
-  5. Implement frontend Jobs page (`JobsPage.tsx`).
-  6. Write Phase 6 tests.
-- **Last checkpoint:** 2026-11-28 21:22 IST — Phase 0, 1, 2, 3, 4, 5 complete, 46/46 tests pass, frontend build passes.
+  Begin Phase 7 (Backup and recovery):
+  1. Create `BackupRecord` model (`backend/app/models/backup_record.py`) and Alembic migration `005_backup_records.py`.
+  2. Implement safe backup service (`backend/app/services/backup_service.py`):
+     - Executes `pg_dump` with fixed executable arguments (never `shell=True`).
+     - Backs up lab database only.
+     - Verifies backup artifact (file presence, size validation, header integrity).
+     - Automated restore verification test into an isolated temporary database (`pg_restore` verification flow).
+  3. Implement Backup API endpoints (`/api/v1/backups`).
+  4. Implement frontend Backup & Recovery page (`BackupsPage.tsx`).
+  5. Write Phase 7 tests.
+- **Last checkpoint:** 2026-11-28 22:00 IST — Phase 0, 1, 2, 3, 4, 5, 6 complete, 55/55 tests pass, frontend build passes.

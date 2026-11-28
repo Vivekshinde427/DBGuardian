@@ -4,6 +4,7 @@ from app.models.health_check import HealthCheck, HealthStatus
 from app.models.query_history import QueryHistory
 from app.models.incident import Incident, IncidentSeverity, IncidentStatus
 from app.models.audit_log import AuditLog
+from app.models.job_run import JobRun
 
 __all__ = [
     "User",
@@ -16,4 +17,5 @@ __all__ = [
     "IncidentSeverity",
     "IncidentStatus",
     "AuditLog",
+    "JobRun",
 ]
