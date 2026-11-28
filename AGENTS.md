@@ -290,31 +290,30 @@ Explain technical work in plain, beginner-friendly language without hiding impor
 
 > **Agent instruction:** Update this ledger in place. Keep the master instructions above unchanged. Replace the placeholder status below with concise, factual progress. Never mark work complete without verification evidence.
 
-- **Project status:** Phase 3 complete — SQL Workbench implemented with strict read-only execution, defense-in-depth safety validation, query history tracking, full frontend UI, and 30/30 tests passing. Ready for Phase 4 (SQL Performance Analyzer).
-- **Current phase:** Phase 4 — SQL Performance Analyzer.
-- **Last verified milestone:** Phase 3 SQL Workbench — `python -m pytest tests/ -v` → 30 passed, 0 failed; frontend `npm run build` → 0 errors.
+- **Project status:** Phase 4 complete — SQL Performance Analyzer implemented with safe EXPLAIN & EXPLAIN ANALYZE, automated before/after index experiment lab, benchmark data seeder, visual UI, and 38/38 tests passing. Ready for Phase 5 (Incidents and Logs).
+- **Current phase:** Phase 5 — Incident management and log analysis.
+- **Last verified milestone:** Phase 4 SQL Performance Analyzer — `python -m pytest tests/ -v` → 38 passed, 0 failed; frontend `npm run build` → 0 errors.
 - **Verified checks:**
   - `git push -u origin main` → **Pushed to https://github.com/Vivekshinde427/DBGuardian.git**
-  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **30 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11)
-  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001 and 002 migrations verified**
+  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **38 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11, Phase 4: 8)
   - `cd frontend; npm run build` → **0 errors, build succeeded**
 - **Implemented modules:**
   - Phase 0: Git repo, `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/init-db.sql`, `README.md`
   - Phase 1 Foundation: FastAPI app (`app/main.py`), settings, security (bcrypt+JWT), SQLAlchemy session, declarative base, models, schemas, API routers, frontend layout/auth/dashboard.
   - Phase 2 Data Model & Monitoring: Alembic `001_initial_schema.py`, health check service, database instance CRUD API, health check manual trigger & history API, 11 tests in `test_phase2.py`.
-  - Phase 3 SQL Workbench: QueryHistory model, Alembic `002_query_history.py`, `workbench_service.py` with multi-layer read-only validation (rejects multi-statements, DDL, DML, admin commands, enforces statement timeout, row limits, app DB constraint), `/api/v1/workbench` endpoints (execute, history, schema), frontend `WorkbenchPage.tsx` with query editor, templates, tabular viewer, execution stats, and history tab, 11 tests in `test_phase3.py`.
+  - Phase 3 SQL Workbench: QueryHistory model, Alembic `002_query_history.py`, `workbench_service.py` with multi-layer read-only validation, `/api/v1/workbench` endpoints, frontend `WorkbenchPage.tsx`, 11 tests in `test_phase3.py`.
+  - Phase 4 SQL Performance Analyzer: `performance_service.py` with safe EXPLAIN & EXPLAIN ANALYZE plan parser, automated index benchmarking (baseline vs index comparison with measured speedup), benchmark data seeder (`lab_customers`), `/api/v1/performance` endpoints (explain, index-experiment, seed-sample-data), frontend `PerformancePage.tsx` with EXPLAIN visualizer and Index Comparison Lab, 8 tests in `test_phase4.py`.
 - **Open issues / blockers:**
   - **Live PostgreSQL / Docker**: Docker is not installed on the host. Migrations are validated offline via static DDL generation. All tests run reliably with in-memory SQLite and mock connectors.
   - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe`.
 - **Important decisions:**
-  - SQL Workbench is strictly restricted to read-only SELECT against non-app databases.
-  - Statement timeout (5000ms) and row limit (max 1000) enforced.
+  - EXPLAIN ANALYZE runs strictly with statement timeout and read-only transaction on lab instances only.
+  - Index experiments create temporary test indexes with `idx_exp_` prefix and always clean up afterwards.
 - **Exact next action:**
-  Begin Phase 4 (SQL Performance Analyzer):
-  1. Add lab sample dataset generator script / seed definition in `backend/app/services/performance_service.py` (e.g. large orders/customers sample dataset).
-  2. Implement EXPLAIN and EXPLAIN ANALYZE executor with strict SELECT-only safeguards.
-  3. Implement index experiment comparison helper: captures real query plan & execution time before and after index creation.
-  4. Implement Performance Analyzer API endpoint (`/api/v1/performance/explain`, `/api/v1/performance/compare`).
-  5. Implement frontend Performance Analyzer page (`PerformancePage.tsx`) with visual execution plan tree/cards and comparison metrics.
-  6. Write Phase 4 tests.
-- **Last checkpoint:** 2026-11-28 21:00 IST — Phase 0, 1, 2, 3 complete, 30/30 tests pass, frontend build passes.
+  Begin Phase 5 (Incident management and log analysis):
+  1. Create Incident model (`Incident`, `IncidentSeverity`, `IncidentStatus`) and local log ingestion helper (`LogEntry`, secret redaction).
+  2. Implement incident deduplication strategy on monitoring/job failures.
+  3. Implement Incident API router (`/api/v1/incidents`, `/api/v1/logs`) with status transition lifecycle (Open → Investigating → Resolved) and resolution notes.
+  4. Implement frontend Incident Management page (`IncidentsPage.tsx`) and Log Viewer.
+  5. Write Phase 5 tests.
+- **Last checkpoint:** 2026-11-28 21:10 IST — Phase 0, 1, 2, 3, 4 complete, 38/38 tests pass, frontend build passes.

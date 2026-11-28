@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
 import WorkbenchPage from './pages/WorkbenchPage'
+import PerformancePage from './pages/PerformancePage'
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="workbench" element={<WorkbenchPage />} />
+          <Route path="performance" element={<PerformancePage />} />
         </Route>
       </Routes>
     </AuthProvider>

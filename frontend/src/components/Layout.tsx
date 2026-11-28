@@ -3,6 +3,7 @@ import { useAuth } from '../features/auth/AuthContext'
 import {
   LayoutDashboard,
   Terminal,
+  Gauge,
   LogOut,
   Shield,
 } from 'lucide-react'
@@ -10,6 +11,7 @@ import {
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/workbench', icon: Terminal, label: 'SQL Workbench' },
+  { to: '/performance', icon: Gauge, label: 'Performance Analyzer' },
 ]
 
 export default function Layout() {
