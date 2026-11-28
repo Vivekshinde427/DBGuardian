@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   Terminal,
   Gauge,
+  AlertTriangle,
   LogOut,
   Shield,
 } from 'lucide-react'
@@ -12,6 +13,7 @@ const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/workbench', icon: Terminal, label: 'SQL Workbench' },
   { to: '/performance', icon: Gauge, label: 'Performance Analyzer' },
+  { to: '/incidents', icon: AlertTriangle, label: 'Incidents & Logs' },
 ]
 
 export default function Layout() {

@@ -9,6 +9,8 @@ from app.api.v1.endpoints import (
     system,
     workbench,
     performance,
+    incidents,
+    logs,
 )
 
 api_router = APIRouter()
@@ -18,5 +20,7 @@ api_router.include_router(instances.router, prefix="/instances", tags=["instance
 api_router.include_router(health_checks.router, prefix="/health-checks", tags=["health-checks"])
 api_router.include_router(workbench.router, prefix="/workbench", tags=["workbench"])
 api_router.include_router(performance.router, prefix="/performance", tags=["performance"])
+api_router.include_router(incidents.router, prefix="/incidents", tags=["incidents"])
+api_router.include_router(logs.router, prefix="/logs", tags=["logs"])
 api_router.include_router(system.router, prefix="/system", tags=["system"])
 
