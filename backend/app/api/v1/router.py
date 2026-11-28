@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     incidents,
     logs,
     jobs,
+    backups,
 )
 
 api_router = APIRouter()
@@ -24,5 +25,6 @@ api_router.include_router(performance.router, prefix="/performance", tags=["perf
 api_router.include_router(incidents.router, prefix="/incidents", tags=["incidents"])
 api_router.include_router(logs.router, prefix="/logs", tags=["logs"])
 api_router.include_router(jobs.router, prefix="/jobs", tags=["jobs"])
+api_router.include_router(backups.router, prefix="/backups", tags=["backups"])
 api_router.include_router(system.router, prefix="/system", tags=["system"])
 

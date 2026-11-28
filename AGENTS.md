@@ -290,13 +290,13 @@ Explain technical work in plain, beginner-friendly language without hiding impor
 
 > **Agent instruction:** Update this ledger in place. Keep the master instructions above unchanged. Replace the placeholder status below with concise, factual progress. Never mark work complete without verification evidence.
 
-- **Project status:** Phase 6 complete — Scheduled Jobs implemented with APScheduler background daemon, JobRun persistence, bounded retries with backoff, non-overlapping thread locks, automated health-to-incident triggering, full frontend UI, and 55/55 tests passing. Ready for Phase 7 (Backup and Recovery).
-- **Current phase:** Phase 7 — Backup and recovery.
-- **Last verified milestone:** Phase 6 Scheduled Jobs — `python -m pytest tests/ -v` → 55 passed, 0 failed; frontend `npm run build` → 0 errors.
+- **Project status:** Phase 7 complete — Backup & Recovery Verification implemented with safe pg_dump orchestration, custom PGDMP artifact validation, isolated test restore into disposable test database, full frontend UI, and 62/62 tests passing. Ready for Phase 8 (Hardening and Portfolio Delivery).
+- **Current phase:** Phase 8 — Hardening, demo scenarios, and portfolio delivery.
+- **Last verified milestone:** Phase 7 Backup & Recovery — `python -m pytest tests/ -v` → 62 passed, 0 failed; frontend `npm run build` → 0 errors.
 - **Verified checks:**
   - `git push -u origin main` → **Pushed to https://github.com/Vivekshinde427/DBGuardian.git**
-  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **55 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11, Phase 4: 8, Phase 5: 8, Phase 6: 9)
-  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001, 002, 003, 004 migrations verified**
+  - `C:\Users\vivek\anaconda3\python.exe -m pytest backend/tests/ -v` → **62 passed** (Phase 1: 8, Phase 2: 11, Phase 3: 11, Phase 4: 8, Phase 5: 8, Phase 6: 9, Phase 7: 7)
+  - `cd backend; C:\Users\vivek\anaconda3\python.exe -m alembic upgrade head --sql` → **001, 002, 003, 004, 005 migrations verified**
   - `cd frontend; npm run build` → **0 errors, build succeeded**
 - **Implemented modules:**
   - Phase 0: Git repo, `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/init-db.sql`, `README.md`
@@ -305,21 +305,18 @@ Explain technical work in plain, beginner-friendly language without hiding impor
   - Phase 3 SQL Workbench: QueryHistory model, Alembic `002_query_history.py`, `workbench_service.py` with multi-layer read-only validation, `/api/v1/workbench` endpoints, frontend `WorkbenchPage.tsx`, 11 tests in `test_phase3.py`.
   - Phase 4 SQL Performance Analyzer: `performance_service.py` with safe EXPLAIN & EXPLAIN ANALYZE, index benchmarking, benchmark seeder (`lab_customers`), `/api/v1/performance` endpoints, frontend `PerformancePage.tsx`, 8 tests in `test_phase4.py`.
   - Phase 5 Incident Management & Logs: `Incident` and `AuditLog` models, Alembic `003_incidents_and_audit.py`, `incident_service.py` with deduplication strategy on open tickets, SLA deadline assignment, status transitions, credential scrubbing, `/api/v1/incidents` and `/api/v1/logs` endpoints, frontend `IncidentsPage.tsx`, 8 tests in `test_phase5.py`.
-  - Phase 6 Scheduled Jobs: `JobRun` model, Alembic `004_job_runs.py`, `scheduler.py` with APScheduler daemon, bounded retries with backoff, thread locks preventing overlap, automated health check job that generates incidents on downtime, lab maintenance job, manual trigger endpoint, frontend `JobsPage.tsx`, 9 tests in `test_phase6.py`.
+  - Phase 6 Scheduled Jobs: `JobRun` model, Alembic `004_job_runs.py`, `scheduler.py` with APScheduler daemon, bounded retries with backoff, thread locks, health failure incident trigger, frontend `JobsPage.tsx`, 9 tests in `test_phase6.py`.
+  - Phase 7 Backup & Recovery: `BackupRecord` model, Alembic `005_backup_records.py`, `backup_service.py` with pg_dump fixed argument arrays, PGDMP artifact validation, isolated test restore into `dbguardian_restore_test`, `/api/v1/backups` endpoints, frontend `BackupsPage.tsx`, 7 tests in `test_phase7.py`.
 - **Open issues / blockers:**
   - **Live PostgreSQL / Docker**: Docker is not installed on the host. Migrations are validated offline via static DDL generation. All tests run reliably with in-memory SQLite and mock connectors.
   - **Python runtime**: Always run backend commands via `C:\Users\vivek\anaconda3\python.exe`.
 - **Important decisions:**
-  - Scheduled jobs run with bounded retries and thread locks to guarantee non-overlapping executions.
+  - Backups and restores operate strictly on the lab database, never on the application database.
+  - Artifacts are verified via size checks and magic header inspection before restore verification is marked successful.
 - **Exact next action:**
-  Begin Phase 7 (Backup and recovery):
-  1. Create `BackupRecord` model (`backend/app/models/backup_record.py`) and Alembic migration `005_backup_records.py`.
-  2. Implement safe backup service (`backend/app/services/backup_service.py`):
-     - Executes `pg_dump` with fixed executable arguments (never `shell=True`).
-     - Backs up lab database only.
-     - Verifies backup artifact (file presence, size validation, header integrity).
-     - Automated restore verification test into an isolated temporary database (`pg_restore` verification flow).
-  3. Implement Backup API endpoints (`/api/v1/backups`).
-  4. Implement frontend Backup & Recovery page (`BackupsPage.tsx`).
-  5. Write Phase 7 tests.
-- **Last checkpoint:** 2026-11-28 22:00 IST — Phase 0, 1, 2, 3, 4, 5, 6 complete, 55/55 tests pass, frontend build passes.
+  Begin Phase 8 (Hardening, demo scenarios, and portfolio delivery):
+  1. Review security, RBAC, input validation, and error handling across all endpoints.
+  2. Document complete interview demo scenarios, system architecture diagrams (Mermaid), and setup guide in README.md.
+  3. Run comprehensive end-to-end check across all tests and frontend build.
+  4. Final push to GitHub repository.
+- **Last checkpoint:** 2026-11-28 22:15 IST — Phase 0 through 7 complete, 62/62 tests pass, frontend build passes.

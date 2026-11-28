@@ -16,5 +16,6 @@ from app.models import (
     incident,
     audit_log,
     job_run,
+    backup_record,
 )  # noqa: F401, E402
 

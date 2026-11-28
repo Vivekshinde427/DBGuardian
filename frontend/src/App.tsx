@@ -8,6 +8,7 @@ import WorkbenchPage from './pages/WorkbenchPage'
 import PerformancePage from './pages/PerformancePage'
 import IncidentsPage from './pages/IncidentsPage'
 import JobsPage from './pages/JobsPage'
+import BackupsPage from './pages/BackupsPage'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="performance" element={<PerformancePage />} />
           <Route path="incidents" element={<IncidentsPage />} />
           <Route path="jobs" element={<JobsPage />} />
+          <Route path="backups" element={<BackupsPage />} />
         </Route>
       </Routes>
     </AuthProvider>

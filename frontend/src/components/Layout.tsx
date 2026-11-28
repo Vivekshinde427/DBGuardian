@@ -6,6 +6,7 @@ import {
   Gauge,
   AlertTriangle,
   CalendarClock,
+  HardDrive,
   LogOut,
   Shield,
 } from 'lucide-react'
@@ -16,6 +17,7 @@ const navItems = [
   { to: '/performance', icon: Gauge, label: 'Performance Analyzer' },
   { to: '/incidents', icon: AlertTriangle, label: 'Incidents & Logs' },
   { to: '/jobs', icon: CalendarClock, label: 'Scheduled Jobs' },
+  { to: '/backups', icon: HardDrive, label: 'Backup & Recovery' },
 ]
 
 export default function Layout() {

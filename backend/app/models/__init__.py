@@ -5,6 +5,7 @@ from app.models.query_history import QueryHistory
 from app.models.incident import Incident, IncidentSeverity, IncidentStatus
 from app.models.audit_log import AuditLog
 from app.models.job_run import JobRun
+from app.models.backup_record import BackupRecord
 
 __all__ = [
     "User",
@@ -18,4 +19,5 @@ __all__ = [
     "IncidentStatus",
     "AuditLog",
     "JobRun",
+    "BackupRecord",
 ]
